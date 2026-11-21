@@ -73,6 +73,15 @@ look "regular"?
      stopping lies in between.
    - Under mastery stopping, a raised starting level reads as *faster* learning, while a head start on a shared
      curve reads as slower. The sign of the iAFM's intercept-slope correlation tells the two apart.
+8. **What Lee et al.'s published tables already say ([EVIDENCE-1.md](EVIDENCE-1.md)).** A secondary reading of
+   their Tables 1 and 2, with no change to any prediction. Four points:
+   - Their +233% gap in learning-rate SD between short and long student-skill pairs is, at the median, mostly
+     rescaling: the mean slope also differs 2.64-fold, and the median excess (EWD) is 1.68.
+   - The nine datasets split 4 to 4. Four show relative differences between students 2.5-3.3 times larger in
+     short pairs; four show them smaller. This damps our own motivating figure.
+   - A median 64.5% of each dataset's observations come from pairs longer than 10 opportunities.
+   - In 4 of 9 datasets those long pairs show almost no average learning (at most 0.013 log-odds per
+     opportunity). Phase 2's same-pair windows remove the selection that the strata carry.
 
 ## Files
 
@@ -87,6 +96,8 @@ look "regular"?
   linearization bias (standard library only; `python theory3.py --out-dir out`).
 - `THEORY-4.md`, `theory4.py`, `test_theory4.py`: mastery stopping, survival weights, the window-scaling exponent
   and the prior-knowledge channels (standard library only; `python theory4.py --out-dir out`).
+- `EVIDENCE-1.md`, `evidence1.py`, `test_evidence1.py`: the rescaling split on Lee et al.'s published strata
+  (standard library only; `python evidence1.py --out-dir out`).
 - `RESULTS-1.md`, `RESULTS-2.md`, `RESULTS-2b.md` and `RESULTS-3.md` will hold the results, whatever they show.
 
 Run it yourself: install R and lme4, then `python sim.py --out-dir out`,
