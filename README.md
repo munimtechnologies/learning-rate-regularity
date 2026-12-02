@@ -82,6 +82,17 @@ look "regular"?
    - A median 64.5% of each dataset's observations come from pairs longer than 10 opportunities.
    - In 4 of 9 datasets those long pairs show almost no average learning (at most 0.013 log-odds per
      opportunity). Phase 2's same-pair windows remove the selection that the strata carry.
+9. **THEORY-4's exact tables ([results/theory/THEORY-4-TABLES.md](results/theory/THEORY-4-TABLES.md)).** The
+   compute job `lrr-theory4-v1` ran on 2026-11-27. These are first-order values, not graded results, and no
+   prediction changes. Three points:
+   - Real mastery rules barely let the window scale with speed: lambda is 0.15-0.46 for three in a row and
+     0.07-0.27 for BKT mastery. The ceiling still hides speed differences.
+   - At phase 1's skill speeds, a reported 1.14 maps back to a true ratio of only about 1.22-1.25 under the
+     mastery rules (1.41 for a fixed 15-opportunity window). A hidden twofold difference needs fast-saturating
+     skills. This damps the project's motivating claim.
+   - With no true speed difference at all, prior knowledge seen through mastery stopping gives a slope spread
+     of about 1.16-1.21 (75th/25th), the same size as the *PNAS* ratio. The reported spread mixes two
+     opposite biases, so its size alone cannot say how much students differ in speed.
 
 ## Files
 
@@ -96,6 +107,8 @@ look "regular"?
   linearization bias (standard library only; `python theory3.py --out-dir out`).
 - `THEORY-4.md`, `theory4.py`, `test_theory4.py`: mastery stopping, survival weights, the window-scaling exponent
   and the prior-knowledge channels (standard library only; `python theory4.py --out-dir out`).
+- `results/theory/theory4.md`, `results/theory/theory4.csv`: the job's output, unchanged;
+  `results/theory/THEORY-4-TABLES.md` reads them, and `test_theory4_tables.py` checks every number it quotes.
 - `EVIDENCE-1.md`, `evidence1.py`, `test_evidence1.py`: the rescaling split on Lee et al.'s published strata
   (standard library only; `python evidence1.py --out-dir out`).
 - `RESULTS-1.md`, `RESULTS-2.md`, `RESULTS-2b.md` and `RESULTS-3.md` will hold the results, whatever they show.
